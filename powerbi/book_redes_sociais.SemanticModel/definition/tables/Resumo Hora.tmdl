@@ -1,0 +1,36 @@
+table 'Resumo Hora'
+	isHidden
+	lineageTag: 590c353d-cacc-4ba4-86dd-09169e91f08a
+
+	column Hora
+		isHidden
+		formatString: 0
+		lineageTag: 66d13755-89c2-4e2f-9b35-d97035a89413
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: Posts[Hora]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Interacoes
+		isHidden
+		lineageTag: 35e29b41-df0d-4d9d-a5de-33f374893886
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Interacoes]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Resumo Hora' = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    SUMMARIZE(Posts, Posts[Hora]),
+				    "Interacoes", CALCULATE(SUM(Posts[Interacoes]))
+				)
+
+	annotation PBI_Id = f3dcfa5a8038490a932ad1259f5db9fb
+

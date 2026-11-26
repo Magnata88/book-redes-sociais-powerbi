@@ -1,0 +1,358 @@
+table Posts
+	lineageTag: e6f463c7-b3c0-4e46-94da-7a31363b899a
+
+	column DataHora
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 3caf430d-1152-40b3-afea-57714bf7a4d2
+		summarizeBy: none
+		sourceColumn: DataHora
+
+		variation Variation
+			isDefault
+			relationship: b3195d18-1948-4b17-9951-1ff9c5c16da8
+			defaultHierarchy: LocalDateTable_1cb71a04-92f6-43e6-a4e9-abebd9d8f38a.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8feecc8d-ad90-4603-977a-1789f8193258
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hora
+		dataType: int64
+		formatString: 0
+		lineageTag: f3c7e1c4-e6a1-4772-bcb5-8eadf4559846
+		summarizeBy: none
+		sourceColumn: Hora
+
+		annotation SummarizationSetBy = User
+
+	column Periodo
+		dataType: string
+		lineageTag: 689a390a-ea7a-4f98-9a5f-b204cb21bb60
+		summarizeBy: none
+		sourceColumn: Periodo
+		sortByColumn: PeriodoOrdem
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodoOrdem
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2cdeaf0a-4ae3-4784-99bd-02ccc2ab7dc8
+		summarizeBy: sum
+		sourceColumn: PeriodoOrdem
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesRef
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 0f63bd7a-3645-43c3-9a72-ef775e99dfaa
+		summarizeBy: none
+		sourceColumn: MesRef
+
+		variation Variation
+			isDefault
+			relationship: 3e56d125-425c-41f4-a07e-61127f1790d5
+			defaultHierarchy: LocalDateTable_1069cca5-a390-4514-b75b-8bc68e8ee593.'Hierarquia de datas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Canal
+		dataType: string
+		lineageTag: 9d7cd151-2319-4cd7-8039-c083f8cdd969
+		summarizeBy: none
+		sourceColumn: Canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Campanha
+		dataType: string
+		lineageTag: 9e1da308-b42c-450e-9808-4b97cdbf762a
+		summarizeBy: none
+		sourceColumn: Campanha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Impressoes
+		dataType: double
+		isHidden
+		lineageTag: 1863a9d5-afe8-4aa9-b402-4c7ace2dec4b
+		summarizeBy: sum
+		sourceColumn: Impressoes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Interacoes
+		dataType: double
+		isHidden
+		lineageTag: ed60dd1f-f626-4b16-8929-2c3c1abc938a
+		summarizeBy: sum
+		sourceColumn: Interacoes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LinkClicks
+		dataType: double
+		isHidden
+		lineageTag: 1537b15b-72f8-45a4-9b66-fc5c14b28994
+		summarizeBy: sum
+		sourceColumn: LinkClicks
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Shares
+		dataType: double
+		isHidden
+		lineageTag: bfb485f8-34de-479f-8920-c6aa0ad09ab9
+		summarizeBy: sum
+		sourceColumn: Shares
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PostID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6636e8f7-f6ec-428b-8bc1-cb7a011eb6c9
+		summarizeBy: none
+		sourceColumn: PostID
+
+		annotation SummarizationSetBy = User
+
+	column 'Tipo Campanha' = ```
+			
+			    VAR t = LOOKUPVALUE(Campanhas[Tipo], Campanhas[Campanha], Posts[Campanha])
+			    RETURN
+			        IF(
+			            t IN {"Evento", "Institucional", "Data comemorativa", "Evento/Institucional"},
+			            "Evento/Institucional",
+			            "Outros"
+			        )
+			```
+		isHidden
+		lineageTag: 33884be6-6b3d-4b71-90eb-5b6603302f52
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Eng Post' = DIVIDE(Posts[Interacoes], Posts[Impressoes])
+		isHidden
+		lineageTag: 416d02d7-67b8-425d-b75d-65839a3f768d
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CTR Post' = DIVIDE(Posts[LinkClicks], Posts[Impressoes])
+		isHidden
+		lineageTag: 075d910b-7217-41d8-a2d7-4ee4c8a98e29
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Entra Benchmark' = ```
+			
+			    IF(Posts[Impressoes] >= 50 && Posts[Tipo Campanha] <> "Evento/Institucional", 1, 0)
+			```
+		isHidden
+		formatString: 0
+		lineageTag: c0e7d6bf-9a1b-414a-b569-9c8ba0385be4
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ação Ordem' =
+			
+			VAR canal = Posts[Canal]
+			VAR mes = Posts[MesRef]
+			VAR eng = Posts[Eng Post]
+			VAR ctr = Posts[CTR Post]
+			VAR temLink = Posts[LinkClicks] > 0
+			// Histórico do canal: meses anteriores, 50+ impressões, sem Evento/Institucional
+			VAR histCanal =
+			    FILTER(ALL(Posts),
+			        Posts[Canal] = canal && Posts[MesRef] < mes && Posts[Entra Benchmark] = 1)
+			VAR histLink = FILTER(histCanal, Posts[LinkClicks] > 0)
+			VAR nHist = COUNTROWS(histCanal)
+			VAR nLink = COUNTROWS(histLink)
+			VAR refEng = AVERAGEX(histCanal, Posts[Eng Post])
+			VAR tolEng = IF(nHist > 1, STDEVX.S(histCanal, Posts[Eng Post]) * 0.5, 0)
+			VAR refCtr = IF(nLink > 0, AVERAGEX(histLink, Posts[CTR Post]), 0)
+			VAR tolCtr = IF(nLink > 1, STDEVX.S(histLink, Posts[CTR Post]) * 0.5, 0)
+			// Médias do mês, usadas só quando o canal não tem histórico
+			VAR baseMes =
+			    FILTER(ALL(Posts), Posts[MesRef] = mes && Posts[Entra Benchmark] = 1)
+			VAR baseMesLink = FILTER(baseMes, Posts[LinkClicks] > 0)
+			VAR mediaEng = AVERAGEX(baseMes, Posts[Eng Post])
+			VAR mediaCtr = IF(COUNTROWS(baseMesLink) > 0, AVERAGEX(baseMesLink, Posts[CTR Post]), 0)
+			VAR temHist = nHist > 0
+			VAR altoEng = IF(temHist, eng > refEng + tolEng, eng >= mediaEng)
+			VAR baixoEng = IF(temHist, eng < refEng - tolEng, eng < mediaEng)
+			VAR altoCtr = IF(temHist, ctr > refCtr + tolCtr, ctr >= mediaCtr)
+			VAR baixoCtr = IF(temHist, ctr < refCtr - tolCtr, ctr < mediaCtr)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        Posts[Impressoes] < 50, BLANK(),
+			        Posts[Tipo Campanha] = "Evento/Institucional", 6,
+			        temLink && altoEng && altoCtr, 1,
+			        temLink && altoEng, 2,
+			        temLink && baixoEng && altoCtr, 4,
+			        temLink && baixoEng && baixoCtr, 5,
+			        temLink, 3,
+			        altoEng, 1,
+			        baixoEng, 4,
+			        3
+			    )
+		isHidden
+		formatString: 0
+		lineageTag: 8863b324-ed87-4cc5-8bf7-3d78ea969180
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ação = ```
+			
+			    SWITCH(Posts[Ação Ordem],
+			        1, "Escalar", 2, "Patrocinar", 3, "Manter",
+			        4, "Revisar", 5, "Descontinuar", 6, "Evento/Institucional")
+			```
+		lineageTag: 6bb9e282-24f2-440c-a9f5-ba4096f3408c
+		summarizeBy: none
+		sortByColumn: 'Ação Ordem'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Posts = m
+		mode: import
+		source =
+				let
+				    // Periodo coberto pelo book. Mude DataFim a cada novo mes.
+				    DataInicio = #date(2026, 1, 1),
+				    DataFim = #date(2026, 9, 30),
+				
+				    // 1. Abre o arquivo e pega so a aba Export All
+				    Fonte = Excel.Workbook(File.Contents(CaminhoArquivo), true, true),
+				    Aba = Fonte{[Item = "Export All", Kind = "Sheet"]}[Data],
+				
+				    // 2. Fica so com as 8 colunas que o relatorio usa
+				    Colunas = Table.SelectColumns(Aba, {
+				        "Status", "Channel Type", "Publish Time", "Campaign",
+				        "Link Clicks", "Total Impressions", "Total Shares", "Total Interactions"
+				    }),
+				
+				    // 3. So posts publicados com sucesso
+				    Publicados = Table.SelectRows(Colunas, each [Status] = "SUCCESS"),
+				
+				    // 4. Data e hora (Publish Time vem como texto aaaa-mm-dd hh:mm:ss)
+				    ComDataHora = Table.AddColumn(Publicados, "DataHora",
+				        each DateTime.FromText([Publish Time], [Format = "yyyy-MM-dd HH:mm:ss", Culture = "en-US"]),
+				        type datetime),
+				
+				    // 5. Nome do canal como aparece no book
+				    ComCanal = Table.AddColumn(ComDataHora, "Canal",
+				        each if [Channel Type] = "LinkedInCompanyPage" then "LinkedIn"
+				             else if [Channel Type] = "FacebookPage" then "Facebook"
+				             else [Channel Type],
+				        type text),
+				
+				    // 6. Campanha em branco vira "-"
+				    ComCampanha = Table.AddColumn(ComCanal, "Campanha",
+				        each if [Campaign] = null or Text.Trim(Text.From([Campaign])) = "" then "-" else [Campaign],
+				        type text),
+				
+				    // 7. Contagens como numero inteiro, vazio vira zero
+				    Tipos = Table.TransformColumnTypes(ComCampanha, {
+				        {"Link Clicks", Int64.Type}, {"Total Impressions", Int64.Type},
+				        {"Total Shares", Int64.Type}, {"Total Interactions", Int64.Type}
+				    }),
+				    SemNulos = Table.ReplaceValue(Tipos, null, 0, Replacer.ReplaceValue,
+				        {"Link Clicks", "Total Impressions", "Total Shares", "Total Interactions"}),
+				
+				    // 8. Regras do book: so posts com impressoes e dentro do periodo
+				    Filtrado = Table.SelectRows(SemNulos, each
+				        [Total Impressions] > 0
+				        and DateTime.Date([DataHora]) >= DataInicio
+				        and DateTime.Date([DataHora]) <= DataFim),
+				
+				    // 9. Nomes finais das metricas
+				    Renomeado = Table.RenameColumns(Filtrado, {
+				        {"Total Impressions", "Impressoes"}, {"Total Interactions", "Interacoes"},
+				        {"Link Clicks", "LinkClicks"}, {"Total Shares", "Shares"}
+				    }),
+				
+				    // 10. Colunas de apoio
+				    ComData = Table.AddColumn(Renomeado, "Data", each DateTime.Date([DataHora]), type date),
+				    ComHora = Table.AddColumn(ComData, "Hora", each Time.Hour(DateTime.Time([DataHora])), Int64.Type),
+				    ComPeriodo = Table.AddColumn(ComHora, "Periodo",
+				        each if [Hora] < 12 then "Manhã" else if [Hora] < 18 then "Tarde" else "Noite", type text),
+				    ComPeriodoOrdem = Table.AddColumn(ComPeriodo, "PeriodoOrdem",
+				        each if [Hora] < 12 then 1 else if [Hora] < 18 then 2 else 3, Int64.Type),
+				    ComMes = Table.AddColumn(ComPeriodoOrdem, "MesRef", each Date.StartOfMonth([Data]), type date),
+				
+				    // 11. Ordem final das colunas e identificador de cada post
+				    Final = Table.SelectColumns(ComMes, {
+				        "DataHora", "Data", "Hora", "Periodo", "PeriodoOrdem", "MesRef",
+				        "Canal", "Campanha", "Impressoes", "Interacoes", "LinkClicks", "Shares"
+				    }),
+				    ComID = Table.AddIndexColumn(Final, "PostID", 1, 1, Int64.Type)
+				in
+				    ComID
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

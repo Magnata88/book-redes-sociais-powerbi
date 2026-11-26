@@ -1,0 +1,110 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b480dff55420a51bc713",
+  "displayName": "Horários, Canais e Campanhas",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "be7603e9f9d9117b4681",
+      "target": "92b90304351eb6d626fc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "be7603e9f9d9117b4681",
+      "target": "6876bffb841590010d49",
+      "type": "NoFilter"
+    },
+    {
+      "source": "be7603e9f9d9117b4681",
+      "target": "4385831dbbd861ec8002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "be7603e9f9d9117b4681",
+      "target": "45ccf455c8e12490a274",
+      "type": "NoFilter"
+    },
+    {
+      "source": "92b90304351eb6d626fc",
+      "target": "be7603e9f9d9117b4681",
+      "type": "NoFilter"
+    },
+    {
+      "source": "92b90304351eb6d626fc",
+      "target": "6876bffb841590010d49",
+      "type": "NoFilter"
+    },
+    {
+      "source": "92b90304351eb6d626fc",
+      "target": "4385831dbbd861ec8002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "92b90304351eb6d626fc",
+      "target": "45ccf455c8e12490a274",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6876bffb841590010d49",
+      "target": "be7603e9f9d9117b4681",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6876bffb841590010d49",
+      "target": "92b90304351eb6d626fc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6876bffb841590010d49",
+      "target": "4385831dbbd861ec8002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6876bffb841590010d49",
+      "target": "45ccf455c8e12490a274",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4385831dbbd861ec8002",
+      "target": "be7603e9f9d9117b4681",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4385831dbbd861ec8002",
+      "target": "92b90304351eb6d626fc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4385831dbbd861ec8002",
+      "target": "6876bffb841590010d49",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4385831dbbd861ec8002",
+      "target": "45ccf455c8e12490a274",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45ccf455c8e12490a274",
+      "target": "be7603e9f9d9117b4681",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45ccf455c8e12490a274",
+      "target": "92b90304351eb6d626fc",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45ccf455c8e12490a274",
+      "target": "6876bffb841590010d49",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45ccf455c8e12490a274",
+      "target": "4385831dbbd861ec8002",
+      "type": "NoFilter"
+    }
+  ]
+}

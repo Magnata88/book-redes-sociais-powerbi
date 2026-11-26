@@ -1,0 +1,24 @@
+relationship b3195d18-1948-4b17-9951-1ff9c5c16da8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Posts.DataHora
+	toColumn: LocalDateTable_1cb71a04-92f6-43e6-a4e9-abebd9d8f38a.Date
+
+relationship 3e56d125-425c-41f4-a07e-61127f1790d5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Posts.MesRef
+	toColumn: LocalDateTable_1069cca5-a390-4514-b75b-8bc68e8ee593.Date
+
+relationship d4a8c29d-bf6c-3c21-e7bc-43c8a71525ca
+	fromColumn: Posts.Data
+	toColumn: Calendario.Date
+
+relationship 3d7de3b5-244c-4b4d-8a78-be9d13f3ac28
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Resumo Mensal'.MesRef
+	toColumn: LocalDateTable_648c41ce-1018-455b-bd5b-eab3f0f7d529.Date
+
+relationship ec9a8e30-1500-4e62-8e0f-aeddb33189b6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Resumo Campanha'.MesRef
+	toColumn: LocalDateTable_d441c210-0ce9-446f-9424-74cd29fb2a5e.Date
+

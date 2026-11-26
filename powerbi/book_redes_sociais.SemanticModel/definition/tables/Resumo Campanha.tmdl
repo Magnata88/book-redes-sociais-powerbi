@@ -1,0 +1,50 @@
+table 'Resumo Campanha'
+	isHidden
+	lineageTag: 31233aea-74ac-4e74-a4c2-0cf86131c729
+
+	column MesRef
+		isHidden
+		formatString: General Date
+		lineageTag: 1c6c6506-284a-43eb-a206-1cf731e6acb8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Posts[MesRef]
+
+		variation Variation
+			isDefault
+			relationship: ec9a8e30-1500-4e62-8e0f-aeddb33189b6
+			defaultHierarchy: LocalDateTable_d441c210-0ce9-446f-9424-74cd29fb2a5e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Campanha
+		isHidden
+		lineageTag: 7b1c0677-abef-481c-b116-c71cc941af7b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Posts[Campanha]
+
+		annotation SummarizationSetBy = Automatic
+
+	column LinkClicks
+		isHidden
+		lineageTag: 04d8419f-6d02-4d26-97fe-58c924dba594
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [LinkClicks]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Resumo Campanha' = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    FILTER(SUMMARIZE(Posts, Posts[MesRef], Posts[Campanha]), Posts[Campanha] <> "-"),
+				    "LinkClicks", CALCULATE(SUM(Posts[LinkClicks]))
+				)
+
+	annotation PBI_Id = 731295bc027d41e3aa112cbcf088fa3e
+

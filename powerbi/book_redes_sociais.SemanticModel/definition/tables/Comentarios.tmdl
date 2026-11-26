@@ -1,0 +1,18 @@
+table Comentarios
+	lineageTag: 587650f9-2868-49a3-9678-8cd4c553a2d9
+
+	column N
+		formatString: 0
+		lineageTag: 16aaa8de-fb98-4f1c-9240-b7dd6637ef4e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [N]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Comentarios = calculated
+		mode: import
+		source = DATATABLE("N", INTEGER, {{1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}})
+
+	annotation PBI_Id = 93ca06db83394d929d869dcb4fc18c2c
+

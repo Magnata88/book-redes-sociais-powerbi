@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "book_redes_sociais"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e4ae7631-b9a4-4187-9701-beab62534806"
+  }
+}

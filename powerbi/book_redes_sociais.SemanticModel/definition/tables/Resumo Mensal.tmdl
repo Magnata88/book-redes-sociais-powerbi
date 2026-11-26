@@ -1,0 +1,89 @@
+table 'Resumo Mensal'
+	isHidden
+	lineageTag: 45043803-03d6-4f90-83b9-4da3077d4cb4
+
+	column MesRef
+		isHidden
+		formatString: General Date
+		lineageTag: 608cf028-581e-4b9c-8963-945b662f114b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Posts[MesRef]
+
+		variation Variation
+			isDefault
+			relationship: 3d7de3b5-244c-4b4d-8a78-be9d13f3ac28
+			defaultHierarchy: LocalDateTable_648c41ce-1018-455b-bd5b-eab3f0f7d529.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Interacoes
+		isHidden
+		lineageTag: bfc44f79-0aec-4718-a92d-57028eb4a02c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Interacoes]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Impressoes
+		isHidden
+		lineageTag: ca614481-f2db-4ea9-a37c-436d1fb81c30
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Impressoes]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LinkClicks
+		isHidden
+		lineageTag: b9972b31-e38f-453e-999e-b1572fe8c2e9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [LinkClicks]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Imp50
+		isHidden
+		lineageTag: a380f416-b983-4896-98e9-6558b17c0211
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Imp50]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Int50
+		isHidden
+		lineageTag: 2c6a52bf-6da8-4ba3-ae98-4c82966bad12
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Int50]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Resumo Mensal' = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    SUMMARIZE(Posts, Posts[MesRef]),
+				    "Interacoes", CALCULATE(SUM(Posts[Interacoes])),
+				    "Impressoes", CALCULATE(SUM(Posts[Impressoes])),
+				    "LinkClicks", CALCULATE(SUM(Posts[LinkClicks])),
+				    "Imp50", CALCULATE(SUM(Posts[Impressoes]), Posts[Impressoes] >= 50),
+				    "Int50", CALCULATE(SUM(Posts[Interacoes]), Posts[Impressoes] >= 50)
+				)
+
+	annotation PBI_Id = 7d371838e1bf43cf9fb5dcb65227a633
+

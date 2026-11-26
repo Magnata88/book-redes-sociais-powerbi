@@ -1,0 +1,134 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 634,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 86
+          },
+          "nodeIndex": "Campanhas",
+          "nodeLineageTag": "806ef432-3a2a-4544-94dc-6e23c9f73d09",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 0
+          },
+          "nodeIndex": "Posts",
+          "nodeLineageTag": "e6f463c7-b3c0-4e46-94da-7a31363b899a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 627,
+            "y": 28
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "3d044972-30f3-4dfb-b8f3-0e5edd1e9f45",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 634,
+            "y": 273
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "8e4534a4-b9b8-48da-b63a-225f00ef6e1b",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 918,
+            "y": 88.5
+          },
+          "nodeIndex": "Resumo Mensal",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1202,
+            "y": 88.5
+          },
+          "nodeIndex": "Resumo Canal",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1486,
+            "y": 88.5
+          },
+          "nodeIndex": "Resumo Campanha",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1770,
+            "y": 88.5
+          },
+          "nodeIndex": "Resumo Hora",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2054,
+            "y": 88.5
+          },
+          "nodeIndex": "Comentarios",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

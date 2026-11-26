@@ -1,0 +1,31 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["CaminhoArquivo","CaminhoTipos","Posts","Campanhas","_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Posts
+ref table DateTableTemplate_68f31f69-e346-40dd-bfa8-a1f3ee6be4ea
+ref table LocalDateTable_1cb71a04-92f6-43e6-a4e9-abebd9d8f38a
+ref table LocalDateTable_1069cca5-a390-4514-b75b-8bc68e8ee593
+ref table Campanhas
+ref table Calendario
+ref table _Medidas
+ref table 'Resumo Mensal'
+ref table LocalDateTable_648c41ce-1018-455b-bd5b-eab3f0f7d529
+ref table 'Resumo Canal'
+ref table 'Resumo Campanha'
+ref table LocalDateTable_d441c210-0ce9-446f-9424-74cd29fb2a5e
+ref table 'Resumo Hora'
+ref table Comentarios
+
+ref cultureInfo pt-BR
+

@@ -1,0 +1,84 @@
+table Calendario
+	isHidden
+	lineageTag: 3d044972-30f3-4dfb-b8f3-0e5edd1e9f45
+	dataCategory: Time
+
+	column Date
+		isHidden
+		isKey
+		formatString: General Date
+		lineageTag: 8caa1ce2-9e41-4c97-9f1a-9bbfb09d2955
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		isHidden
+		formatString: 0
+		lineageTag: cf3f0be4-64b1-4dbf-8b3b-2634dc869018
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNum
+		isHidden
+		formatString: 0
+		lineageTag: 0888ee61-6175-441e-856d-ae167547d1d6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesRef
+		isHidden
+		formatString: General Date
+		lineageTag: 42ab77cb-5ff8-451b-8088-0bb11ff116f6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesRef]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		isHidden
+		lineageTag: c622c0f4-f52e-43b5-987e-030e11e277ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: MesNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesAno
+		isHidden
+		lineageTag: ecb8201d-5e68-424c-8be1-ae0cb4946842
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesAno]
+		sortByColumn: MesRef
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR(
+				        DATE(YEAR(MIN(Posts[Data])), 1, 1),
+				        DATE(YEAR(MAX(Posts[Data])), 12, 31)
+				    ),
+				    "Ano", YEAR([Date]),
+				    "MesNum", MONTH([Date]),
+				    "MesRef", DATE(YEAR([Date]), MONTH([Date]), 1),
+				    "Mes", UPPER(LEFT(FORMAT([Date], "mmmm", "pt-BR"), 1)) & MID(FORMAT([Date], "mmmm", "pt-BR"), 2, 20),
+				    "MesAno", FORMAT([Date], "mmm/yy", "pt-BR")
+				)
+
+	annotation PBI_Id = 512aadb1d9804257bf35a34a3800eb88
+

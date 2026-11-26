@@ -1,0 +1,762 @@
+table _Medidas
+	lineageTag: 8e4534a4-b9b8-48da-b63a-225f00ef6e1b
+
+	measure 'Qtd Posts' = COUNTROWS(Posts)
+		formatString: 0
+		lineageTag: 791c7bbc-4f96-4403-a799-357bcb51a2b4
+
+		changedProperty = IsHidden
+
+	measure 'Posts com Campanha' = CALCULATE(COUNTROWS(Posts), Posts[Campanha] <> "-")
+		formatString: 0
+		lineageTag: ff40a55d-205e-4a5f-9be2-94decdc5dd5e
+
+		changedProperty = IsHidden
+
+	measure Impressões = SUM(Posts[Impressoes])
+		formatString: #,0
+		lineageTag: 0abe7aec-5266-4cd3-8d94-c06654744488
+
+		changedProperty = IsHidden
+
+	measure Interações = SUM(Posts[Interacoes])
+		formatString: 0
+		lineageTag: fc976aee-af48-4395-bf37-79d11ff31fff
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Link Clicks' = SUM(Posts[LinkClicks])
+		formatString: 0
+		lineageTag: da0acabe-4346-4692-8f7f-060094c29a9a
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Shares = SUM(Posts[Shares])
+		lineageTag: a8fc11fa-8117-4c99-b73b-b95f8b885a54
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Eng. %' = DIVIDE([Interações], [Impressões])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 009f5ce5-d2e5-49d9-a5df-028778884b0a
+
+		changedProperty = IsHidden
+
+	measure 'CTR %' = DIVIDE([Link Clicks], [Impressões])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 39da097d-4b8b-48f8-9cb7-4a400ab6a59a
+
+		changedProperty = IsHidden
+
+	measure 'Posts ≥50 imp.' = CALCULATE(COUNTROWS(Posts), Posts[Impressoes] >= 50)
+		formatString: 0
+		lineageTag: 7cd15f91-a06b-4386-a13f-8762ece136e6
+
+		changedProperty = IsHidden
+
+	measure 'Posts excluídos do score' = CALCULATE(COUNTROWS(Posts), Posts[Impressoes] < 50) + 0
+		formatString: 0
+		lineageTag: c1c49f4f-982a-45e5-b60b-9ef68862e4e6
+
+		changedProperty = IsHidden
+
+	measure 'Eng. % (≥50 imp.)' = CALCULATE([Eng. %], Posts[Impressoes] >= 50)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3eaa5e00-d7bc-4e91-8af8-5c7a79f29f71
+
+		changedProperty = IsHidden
+
+	measure 'CTR Benchmark Mín' = 0.003
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 8b1ad04c-cfe7-4502-8505-fcc7be0556ae
+
+		changedProperty = IsHidden
+
+	measure 'CTR Benchmark Máx' = 0.005
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 80a6db0d-348b-4d17-a676-439dfc67615b
+
+		changedProperty = IsHidden
+
+	measure 'Status CTR' = ```
+			
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK([CTR %]), BLANK(),
+			        [Link Clicks] = 0, "Sem link clicks",
+			        [CTR %] < [CTR Benchmark Mín], "Abaixo do benchmark",
+			        [CTR %] <= [CTR Benchmark Máx], "Dentro do benchmark",
+			        "Acima do benchmark"
+			    )
+			```
+		lineageTag: e349a3fa-5abb-434c-880e-d2cfbcccc200
+
+		changedProperty = IsHidden
+
+	measure 'Cor Status CTR' = ```
+			
+			    SWITCH(
+			        [Status CTR],
+			        "Abaixo do benchmark", "#C0392B",
+			        "Dentro do benchmark", "#1A7A4A",
+			        "Acima do benchmark", "#2F6DB5",
+			        BLANK()
+			    )
+			```
+		lineageTag: 771b0923-cc48-467d-a78c-e7fe332dc418
+
+		changedProperty = IsHidden
+
+	measure 'Texto Var. Impressões' = ```
+			
+			    VAR atual = [Impressões]
+			    VAR anterior =
+			        CALCULATE([Impressões], DATEADD(Calendario[Date], -1, MONTH))
+			    VAR v = DIVIDE(atual - anterior, anterior)
+			    RETURN
+			        IF(
+			            ISBLANK(atual), BLANK(),
+			            IF(
+			                ISBLANK(anterior), "1º mês",
+			                IF(v >= 0, "▲ +", "▼ −") & FORMAT(ABS(v), "0.0%")
+			            )
+			        )
+			```
+		lineageTag: 87d2db63-ac79-4358-a777-e4727a9ee0bf
+
+		changedProperty = IsHidden
+
+	measure 'Cor Var. Impressões' = ```
+			
+			    VAR atual = [Impressões]
+			    VAR anterior =
+			        CALCULATE([Impressões], DATEADD(Calendario[Date], -1, MONTH))
+			    RETURN
+			        IF(
+			            ISBLANK(atual) || ISBLANK(anterior), BLANK(),
+			            IF(atual >= anterior, "#1A7A4A", "#C0392B")
+			        )
+			```
+		lineageTag: 4e9899be-0f52-449e-96da-7513f7950288
+
+		changedProperty = IsHidden
+
+	measure 'Texto Var. Posts' = ```
+			
+			    VAR atual = [Posts com Campanha]
+			    VAR anterior =
+			        CALCULATE([Posts com Campanha], DATEADD(Calendario[Date], -1, MONTH))
+			    VAR v = DIVIDE(atual - anterior, anterior)
+			    RETURN
+			        IF(
+			            ISBLANK(atual), BLANK(),
+			            IF(
+			                ISBLANK(anterior), "1º mês",
+			                IF(v >= 0, "▲ +", "▼ −") & FORMAT(ABS(v), "0.0%")
+			            )
+			        )
+			```
+		lineageTag: 7fef911a-6180-439b-b40e-b8f813124db7
+
+		changedProperty = IsHidden
+
+	measure 'Cor Var. Posts' = ```
+			
+			    VAR atual = [Posts com Campanha]
+			    VAR anterior =
+			        CALCULATE([Posts com Campanha], DATEADD(Calendario[Date], -1, MONTH))
+			    RETURN
+			        IF(
+			            ISBLANK(atual) || ISBLANK(anterior), BLANK(),
+			            IF(atual >= anterior, "#1A7A4A", "#C0392B")
+			        )
+			```
+		lineageTag: 067a884d-9d29-499d-84dd-e4b0bd75f743
+
+		changedProperty = IsHidden
+
+	measure 'Texto Var. Interações' = ```
+			
+			    VAR atual = [Interações]
+			    VAR anterior =
+			        CALCULATE([Interações], DATEADD(Calendario[Date], -1, MONTH))
+			    VAR v = DIVIDE(atual - anterior, anterior)
+			    RETURN
+			        IF(
+			            ISBLANK(atual), BLANK(),
+			            IF(
+			                ISBLANK(anterior), "1º mês",
+			                IF(v >= 0, "▲ +", "▼ −") & FORMAT(ABS(v), "0.0%")
+			            )
+			        )
+			```
+		lineageTag: 8df7752f-ed5c-4a43-ae4e-ebd7a008d36a
+
+		changedProperty = IsHidden
+
+	measure 'Cor Var. Interações' = ```
+			
+			    VAR atual = [Interações]
+			    VAR anterior =
+			        CALCULATE([Interações], DATEADD(Calendario[Date], -1, MONTH))
+			    RETURN
+			        IF(
+			            ISBLANK(atual) || ISBLANK(anterior), BLANK(),
+			            IF(atual >= anterior, "#1A7A4A", "#C0392B")
+			        )
+			```
+		lineageTag: 074cc6a0-bc61-4446-8ff9-385d56f8232b
+
+		changedProperty = IsHidden
+
+	measure 'Texto Var. Eng. %' = ```
+			
+			    VAR atual = [Eng. %]
+			    VAR anterior =
+			        CALCULATE([Eng. %], DATEADD(Calendario[Date], -1, MONTH))
+			    VAR v = DIVIDE(atual - anterior, anterior)
+			    RETURN
+			        IF(
+			            ISBLANK(atual), BLANK(),
+			            IF(
+			                ISBLANK(anterior), "1º mês",
+			                IF(v >= 0, "▲ +", "▼ −") & FORMAT(ABS(v), "0.0%")
+			            )
+			        )
+			```
+		lineageTag: 0a315fd6-76f9-40ec-bdb4-622ac10444db
+
+		changedProperty = IsHidden
+
+	measure 'Cor Var. Eng. %' = ```
+			
+			    VAR atual = [Eng. %]
+			    VAR anterior =
+			        CALCULATE([Eng. %], DATEADD(Calendario[Date], -1, MONTH))
+			    RETURN
+			        IF(
+			            ISBLANK(atual) || ISBLANK(anterior), BLANK(),
+			            IF(atual >= anterior, "#1A7A4A", "#C0392B")
+			        )
+			```
+		lineageTag: 870ca540-4c62-4d5e-ab86-5b99a6b3c9fb
+
+		changedProperty = IsHidden
+
+	measure 'Texto Var. Link Clicks' = ```
+			
+			    VAR atual = [Link Clicks]
+			    VAR anterior =
+			        CALCULATE([Link Clicks], DATEADD(Calendario[Date], -1, MONTH))
+			    VAR v = DIVIDE(atual - anterior, anterior)
+			    RETURN
+			        IF(
+			            ISBLANK(atual), BLANK(),
+			            IF(
+			                ISBLANK(anterior), "1º mês",
+			                IF(v >= 0, "▲ +", "▼ −") & FORMAT(ABS(v), "0.0%")
+			            )
+			        )
+			```
+		lineageTag: 9c46d6b8-5e92-4cae-80d1-9f9da0932b8d
+
+		changedProperty = IsHidden
+
+	measure 'Cor Var. Link Clicks' = ```
+			
+			    VAR atual = [Link Clicks]
+			    VAR anterior =
+			        CALCULATE([Link Clicks], DATEADD(Calendario[Date], -1, MONTH))
+			    RETURN
+			        IF(
+			            ISBLANK(atual) || ISBLANK(anterior), BLANK(),
+			            IF(atual >= anterior, "#1A7A4A", "#C0392B")
+			        ) 
+			```
+		lineageTag: bc63358b-5bbf-4c51-aef9-7ef2effa031a
+
+		changedProperty = IsHidden
+
+	measure 'Texto Var. CTR %' = ```
+			
+			    VAR atual = [CTR %]
+			    VAR anterior =
+			        CALCULATE([CTR %], DATEADD(Calendario[Date], -1, MONTH))
+			    VAR v = DIVIDE(atual - anterior, anterior)
+			    RETURN
+			        IF(
+			            ISBLANK(atual), BLANK(),
+			            IF(
+			                ISBLANK(anterior), "1º mês",
+			                IF(v >= 0, "▲ +", "▼ −") & FORMAT(ABS(v), "0.0%")
+			            )
+			        )
+			```
+		lineageTag: f680fdfc-30c4-4b2f-8b7d-489464845ab7
+
+		changedProperty = IsHidden
+
+	measure 'Cor Var. CTR %' = ```
+			
+			    VAR atual = [CTR %]
+			    VAR anterior =
+			        CALCULATE([CTR %], DATEADD(Calendario[Date], -1, MONTH))
+			    RETURN
+			        IF(
+			            ISBLANK(atual) || ISBLANK(anterior), BLANK(),
+			            IF(atual >= anterior, "#1A7A4A", "#C0392B")
+			        )
+			```
+		lineageTag: b687e932-a005-42ca-823f-ab10c9ca66ab
+
+		changedProperty = IsHidden
+
+	measure 'Melhor Canal' = ```
+			
+			    VAR t = ADDCOLUMNS(VALUES(Posts[Canal]), "_v", [Eng. %])
+			    VAR melhor = MAXX(t, [_v])
+			    RETURN
+			        IF(ISBLANK(melhor), BLANK(),
+			            CONCATENATEX(FILTER(t, [_v] = melhor), Posts[Canal], ", "))
+			```
+		lineageTag: 2f419082-7023-42d4-a2e3-e92d0dcc5759
+
+		changedProperty = IsHidden
+
+	measure 'Melhor Horário' = ```
+			
+			    VAR t = ADDCOLUMNS(VALUES(Posts[Hora]), "_v", [Interações])
+			    VAR melhor = MAXX(t, [_v])
+			    VAR hora = MINX(FILTER(t, [_v] = melhor), Posts[Hora])
+			    RETURN
+			        IF(ISBLANK(melhor), BLANK(), FORMAT(hora, "00") & "h")
+			```
+		lineageTag: bc97b5ba-def7-4fa0-8b80-a35eea0e115d
+
+		changedProperty = IsHidden
+
+	measure 'Top Campanha' = ```
+			
+			    VAR t = ADDCOLUMNS(
+			        FILTER(VALUES(Posts[Campanha]), Posts[Campanha] <> "-"),
+			        "_v", [Link Clicks] + [CTR %] / 1000
+			    )
+			    VAR melhor = MAXX(t, [_v])
+			    VAR nome = CONCATENATEX(FILTER(t, [_v] = melhor), Posts[Campanha], ", ")
+			    VAR semPrefixo = IF(MID(nome, 7, 3) = " - ", MID(nome, 10, 100), nome)
+			    RETURN
+			        IF(ISBLANK(melhor), BLANK(),
+			            IF(LEN(semPrefixo) > 16, LEFT(semPrefixo, 15) & "…", semPrefixo))
+			```
+		lineageTag: b2f80589-e496-48f0-a46e-071ea42d81fe
+
+		changedProperty = IsHidden
+
+	measure 'Ranking Eng.' = ```
+			
+			    VAR eng = MAX(Posts[Eng Post])
+			    RETURN
+			        IF(
+			            [Impressões] >= 50,
+			            COUNTROWS(
+			                FILTER(ALLSELECTED(Posts), Posts[Impressoes] >= 50 && Posts[Eng Post] > eng)
+			            ) + 1
+			        )
+			```
+		formatString: 0
+		lineageTag: 70690aa6-2677-4eca-b046-7002bfa28258
+
+		changedProperty = IsHidden
+
+	measure 'Ranking Horário' = ```
+			
+			    IF(
+			        NOT ISBLANK([Interações]),
+			        RANKX(ALLSELECTED(Posts[Hora]), [Interações], , DESC, DENSE)
+			    )
+			```
+		formatString: 0
+		lineageTag: 573a5759-8346-4075-9de0-caac58c929fd
+
+		changedProperty = IsHidden
+
+	measure 'Ordem Campanha' = ```
+			
+			    RANKX(
+			        FILTER(ALLSELECTED(Posts[Campanha]), Posts[Campanha] <> "-"),
+			        [Link Clicks] + [CTR %] / 1000, , DESC
+			    )
+			```
+		formatString: 0
+		lineageTag: 3d63d062-1df8-4ce9-b421-b39b7d42c677
+
+		changedProperty = IsHidden
+
+	measure 'Cor Melhor Mês Impressões' = ```
+			
+			    VAR maximo =
+			        CALCULATE(MAXX(VALUES(Calendario[Mes]), [Impressões]), ALLSELECTED(Calendario))
+			    RETURN
+			        IF(NOT ISBLANK([Impressões]) && [Impressões] = maximo, "#8EE9D8")
+			```
+		lineageTag: ce610648-fa48-487e-aae2-e1ecdd5215a1
+
+		changedProperty = IsHidden
+
+	measure 'Cor Top 3 Horário' = ```
+			
+			    IF([Ranking Horário] <= 3, "#D3F6EE")
+			```
+		lineageTag: 359660e8-443e-4ae9-8d79-7f34f4bd06e0
+
+		changedProperty = IsHidden
+
+	measure 'Cor Melhor Mês Posts' = ```
+			
+			    VAR maximo =
+			        CALCULATE(MAXX(VALUES(Calendario[Mes]), [Posts com Campanha]), ALLSELECTED(Calendario))
+			    RETURN
+			        IF(NOT ISBLANK([Posts com Campanha]) && [Posts com Campanha] = maximo, "#8EE9D8")
+			```
+		lineageTag: 7a8938c5-cd53-4b69-8cb5-14c35dc6f1ca
+
+		changedProperty = IsHidden
+
+	measure 'Cor Melhor Mês Interações' = ```
+			
+			    VAR maximo =
+			        CALCULATE(MAXX(VALUES(Calendario[Mes]), [Interações]), ALLSELECTED(Calendario))
+			    RETURN
+			        IF(NOT ISBLANK([Interações]) && [Interações] = maximo, "#8EE9D8")
+			```
+		lineageTag: 09bffec8-e186-414d-80a3-0ef8dfed403b
+
+		changedProperty = IsHidden
+
+	measure 'Cor Melhor Mês Eng. %' = ```
+			
+			    VAR maximo =
+			        CALCULATE(MAXX(VALUES(Calendario[Mes]), [Eng. %]), ALLSELECTED(Calendario))
+			    RETURN
+			        IF(NOT ISBLANK([Eng. %]) && [Eng. %] = maximo, "#8EE9D8")
+			```
+		lineageTag: 871d21ba-9ce4-4dbe-8a39-b10b8b1d399f
+
+		changedProperty = IsHidden
+
+	measure 'Cor Melhor Mês Link Clicks' = ```
+			
+			    VAR maximo =
+			        CALCULATE(MAXX(VALUES(Calendario[Mes]), [Link Clicks]), ALLSELECTED(Calendario))
+			    RETURN
+			        IF(NOT ISBLANK([Link Clicks]) && [Link Clicks] = maximo, "#8EE9D8")
+			```
+		lineageTag: 5a12d1d7-fcba-4979-99a5-02567040df0f
+
+		changedProperty = IsHidden
+
+	measure 'Cor Melhor Mês CTR %' = ```
+			
+			    VAR maximo =
+			        CALCULATE(MAXX(VALUES(Calendario[Mes]), [CTR %]), ALLSELECTED(Calendario))
+			    RETURN
+			        IF(NOT ISBLANK([CTR %]) && [CTR %] = maximo, "#8EE9D8")
+			```
+		lineageTag: 46f03c43-c88c-4864-9fae-765c18fc7394
+
+		changedProperty = IsHidden
+
+	measure 'Comentário CTR' = ```
+			
+			    VAR ctr = [CTR %]
+			    VAR abertura = "O CTR médio do período foi de " & FORMAT(ctr, "0.000%") & ", "
+			    RETURN
+			        IF(
+			            ISBLANK(ctr), "Sem impressões no período.",
+			            SWITCH(
+			                TRUE(),
+			                ctr < [CTR Benchmark Mín],
+			                    abertura & "abaixo do benchmark B2B típico (0,3-0,5%). Isso indica oportunidade de melhoria nas chamadas para ação (CTA) e na relevância dos links utilizados nas publicações — testar diferentes formatos de CTA pode aumentar a taxa de cliques.",
+			                ctr <= [CTR Benchmark Máx],
+			                    abertura & "dentro do benchmark B2B (0,3-0,5%). Resultado positivo — os links e chamadas para ação estão gerando boa conversão de alcance em cliques.",
+			                abertura & "acima do benchmark B2B (0,3-0,5%). Resultado positivo — os links e chamadas para ação estão gerando boa conversão de alcance em cliques, indicando que o público tem alta intenção de aprofundamento."
+			            )
+			        )
+			```
+		lineageTag: bd28f028-95d0-4918-a06d-227cca2134c0
+
+		changedProperty = IsHidden
+
+	measure 'Cor Ação' = ```
+			
+			    SWITCH(
+			        SELECTEDVALUE(Posts[Ação]),
+			        "Escalar", "#1A7A4A",
+			        "Patrocinar", "#2F6DB5",
+			        "Manter", "#7F8C8D",
+			        "Revisar", "#B9770E",
+			        "Descontinuar", "#C0392B",
+			        "Evento/Institucional", "#6D4C91",
+			        BLANK()
+			    )
+			```
+		lineageTag: 2d5afab9-0250-4b85-af6b-0827c99ce02b
+
+		changedProperty = IsHidden
+
+	measure 'Critério Ação' = ```
+			
+			    SWITCH(
+			        SELECTEDVALUE(Posts[Ação]),
+			        "Escalar", "Eng. e CTR acima da zona neutra (média + 0,5 dp histórico do canal) — replicar e considerar impulsionar",
+			        "Patrocinar", "Eng. acima da zona neutra, CTR dentro ou abaixo — bom conteúdo, impulsionar para gerar mais cliques",
+			        "Manter", "Eng. e CTR dentro da zona neutra (média histórica ± 0,5 desvio padrão do canal) — desempenho em linha com o padrão do canal",
+			        "Revisar", "Eng. abaixo da zona neutra — ajustar copy, visual ou horário de publicação",
+			        "Descontinuar", "Eng. e CTR abaixo da zona neutra (média - 0,5 dp histórico do canal) — formato ou tema não ressoa com o público",
+			        "Evento/Institucional", "Campanha de Evento, Institucional ou Data comemorativa — só para registro, sem recomendação",
+			        BLANK()
+			    )
+			```
+		lineageTag: 59ae27f0-48c9-4ab7-aebb-568f97c5586f
+
+		changedProperty = IsHidden
+
+	measure 'Texto Referência' = ```
+			
+			    VAR mesSel = MAX(Posts[MesRef])
+			    VAR anteriores =
+			        CALCULATE(DISTINCTCOUNT(Posts[MesRef]), FILTER(ALL(Posts), Posts[MesRef] < mesSel))
+			    RETURN
+			        IF(
+			            anteriores = 0,
+			            "Referência: média do mês atual (primeiro mês — sem zona neutra)",
+			            "Referência: histórico acumulado por canal (" & anteriores &
+			            " mês(es) anteriores) | Zona neutra: média ± 0,5 desvio padrão por canal"
+			        )
+			```
+		lineageTag: cb5ba6ca-b613-4e21-9492-d0073906adca
+
+		changedProperty = IsHidden
+
+	measure 'Comentário 1' = ```
+			
+			    VAR topo = MAX('Resumo Mensal'[Interacoes])
+			    VAR mesTop = CALCULATE(MIN('Resumo Mensal'[MesRef]), 'Resumo Mensal'[Interacoes] = topo)
+			    VAR mesAnt = EDATE(mesTop, -1)
+			    VAR valAnt = CALCULATE(SUM('Resumo Mensal'[Interacoes]), 'Resumo Mensal'[MesRef] = mesAnt)
+			    VAR nomeTop = FORMAT(mesTop, "mmmm", "pt-BR")
+			    VAR nomeAnt = FORMAT(mesAnt, "mmmm", "pt-BR")
+			    VAR tituloTop = UPPER(LEFT(nomeTop, 1)) & MID(nomeTop, 2, 20)
+			    VAR tituloAnt = UPPER(LEFT(nomeAnt, 1)) & MID(nomeAnt, 2, 20)
+			    RETURN
+			        IF(
+			            ISBLANK(valAnt),
+			            tituloTop & " foi o mês com mais interações do período (" & FORMAT(topo, "#,0") &
+			                "). Serve como referência de desempenho para os meses seguintes.",
+			            tituloTop & " registrou o maior volume de interações do período (" & FORMAT(topo, "#,0") &
+			                "), crescimento de +" & FORMAT(DIVIDE(topo - valAnt, valAnt) * 100, "0.0") & "% vs " & tituloAnt &
+			                ". Interações incluem curtidas, comentários e compartilhamentos — um volume alto indica que o conteúdo publicado neste mês gerou mais resposta ativa do público."
+			        )
+			```
+		lineageTag: 37f0835e-48f3-481d-9ee5-d9275de67b29
+
+	measure 'Comentário 2' = ```
+			
+			    VAR t =
+			        ADDCOLUMNS(
+			            FILTER('Resumo Mensal', 'Resumo Mensal'[Imp50] > 0),
+			            "_eng", ROUND(DIVIDE('Resumo Mensal'[Int50], 'Resumo Mensal'[Imp50]) * 100, 2)
+			        )
+			    VAR primeiro = MINX(t, 'Resumo Mensal'[MesRef])
+			    VAR ultimo = MAXX(t, 'Resumo Mensal'[MesRef])
+			    VAR engPrimeiro = MAXX(FILTER(t, 'Resumo Mensal'[MesRef] = primeiro), [_eng])
+			    VAR engUltimo = MAXX(FILTER(t, 'Resumo Mensal'[MesRef] = ultimo), [_eng])
+			    VAR pico = MAXX(t, [_eng])
+			    VAR vale = MINX(t, [_eng])
+			    VAR mesPico = MINX(FILTER(t, [_eng] = pico), 'Resumo Mensal'[MesRef])
+			    VAR mesVale = MINX(FILTER(t, [_eng] = vale), 'Resumo Mensal'[MesRef])
+			    VAR nPrimeiro = FORMAT(primeiro, "mmmm", "pt-BR")
+			    VAR nUltimo = FORMAT(ultimo, "mmmm", "pt-BR")
+			    VAR nPico = FORMAT(mesPico, "mmmm", "pt-BR")
+			    VAR nVale = FORMAT(mesVale, "mmmm", "pt-BR")
+			    VAR tPrimeiro = UPPER(LEFT(nPrimeiro, 1)) & MID(nPrimeiro, 2, 20)
+			    VAR tUltimo = UPPER(LEFT(nUltimo, 1)) & MID(nUltimo, 2, 20)
+			    VAR tPico = UPPER(LEFT(nPico, 1)) & MID(nPico, 2, 20)
+			    VAR tVale = UPPER(LEFT(nVale, 1)) & MID(nVale, 2, 20)
+			    RETURN
+			        IF(
+			            COUNTROWS(t) < 2, BLANK(),
+			            SWITCH(
+			                TRUE(),
+			                mesPico = ultimo,
+			                    "O Engagement médio (posts com 50+ impressões) variou de " & FORMAT(engPrimeiro, "0.00") &
+			                    "% (" & tPrimeiro & ") a " & FORMAT(engUltimo, "0.00") & "% (" & tUltimo &
+			                    "), com pico em " & tPico & ". Tendência positiva — o conteúdo está ressoando melhor com o público ao longo do tempo.",
+			                mesPico <> primeiro,
+			                    "O Engagement médio (posts com 50+ impressões) atingiu seu pico em " & tPico & " (" &
+			                    FORMAT(pico, "0.00") & "%) e recuou nos meses seguintes, chegando a " & FORMAT(engUltimo, "0.00") &
+			                    "% em " & tUltimo & ". Esse padrão sugere que houve um período de alta afinidade com os temas publicados, seguido de queda — vale analisar o que diferenciou o conteúdo do mês de pico para replicar o que funcionou.",
+			                "O Engagement médio variou de " & FORMAT(engPrimeiro, "0.00") & "% (" & tPrimeiro & ") a " &
+			                    FORMAT(engUltimo, "0.00") & "% (" & tUltimo & "), com pico em " & tPico & " (" &
+			                    FORMAT(pico, "0.00") & "%) e menor índice em " & tVale & " (" & FORMAT(vale, "0.00") &
+			                    "%). Quedas de engagement sugerem que o alcance cresceu mais rápido do que a capacidade de engajar o público, ou que houve mudança no perfil do conteúdo publicado."
+			            )
+			        )
+			```
+		lineageTag: 6e8c10ce-96fc-4633-b34b-0bd1108ef689
+
+	measure 'Comentário 3' = ```
+			
+			    VAR total = SUM('Resumo Canal'[LinkClicks])
+			    VAR topo = MAX('Resumo Canal'[LinkClicks])
+			    VAR canalTop = CALCULATE(MIN('Resumo Canal'[Canal]), 'Resumo Canal'[LinkClicks] = topo)
+			    VAR pct = ROUND(DIVIDE(topo, total) * 100, 0)
+			    VAR zeros =
+			        CONCATENATEX(
+			            FILTER('Resumo Canal', 'Resumo Canal'[LinkClicks] = 0 && 'Resumo Canal'[Canal] <> canalTop),
+			            'Resumo Canal'[Canal], ", ", 'Resumo Canal'[Canal], ASC
+			        )
+			    RETURN
+			        IF(
+			            total = 0, BLANK(),
+			            IF(
+			                pct >= 95,
+			                canalTop & " concentrou " & pct & "% dos Link Clicks do período — praticamente a totalidade dos cliques. " &
+			                    IF(zeros <> "", zeros & " não geraram nenhum clique no período. ", "") &
+			                    "Isso indica que o público no " & canalTop & " tem intenção de aprofundamento muito superior aos demais canais — priorizar conteúdos com CTA e links diretos no " &
+			                    canalTop & " é a estratégia mais eficiente para gerar cliques.",
+			                canalTop & " concentrou " & pct & "% dos Link Clicks do período acumulado. Isso reforça que o público no " &
+			                    canalTop & " tem maior intenção de aprofundamento — vale priorizar conteúdos com CTA e links diretos neste canal."
+			            )
+			        )
+			```
+		lineageTag: 871c0d9a-1b2e-4668-b79f-5951402f84fd
+
+	measure 'Comentário 5' = ```
+			
+			    VAR porCampanha =
+			        SUMMARIZE('Resumo Campanha', 'Resumo Campanha'[Campanha], "_c", SUM('Resumo Campanha'[LinkClicks]))
+			    VAR topo = MAXX(porCampanha, [_c])
+			    VAR nome = MINX(FILTER(porCampanha, [_c] = topo), 'Resumo Campanha'[Campanha])
+			    VAR totalGeral = SUM('Resumo Mensal'[LinkClicks])
+			    RETURN
+			        IF(
+			            ISBLANK(nome) || topo = 0, BLANK(),
+			            "A campanha com mais Link Clicks no período foi """ & LEFT(nome, 80) & """ (" & FORMAT(topo, "#,0") &
+			                " cliques, " & ROUND(DIVIDE(topo, totalGeral) * 100, 0) &
+			                "% do total). Conteúdos desta campanha devem ser referência para novas produções."
+			        )
+			```
+		lineageTag: 4883e0d0-dbd4-48a4-99bf-9bd3ac472764
+
+	measure 'Comentário 6' = ```
+			
+			    VAR topo = MAX('Resumo Hora'[Interacoes])
+			    VAR hora = CALCULATE(MIN('Resumo Hora'[Hora]), 'Resumo Hora'[Interacoes] = topo)
+			    VAR periodo = IF(hora >= 6 && hora < 12, "manhã", IF(hora >= 12 && hora < 18, "tarde", "noite"))
+			    RETURN
+			        IF(
+			            ISBLANK(hora), BLANK(),
+			            "O horário com mais interações acumuladas no período foi " & FORMAT(hora, "00") & "h (" & periodo &
+			                "). Publicar neste horário aumenta a probabilidade de o conteúdo ser visto quando o público está mais ativo nas plataformas."
+			        )
+			```
+		lineageTag: 95ca0188-4266-4228-a539-dc7f6e45e0be
+
+	measure 'Comentário 7' = ```
+			
+			    VAR ultimo = MAX('Resumo Mensal'[MesRef])
+			    VAR atual = CALCULATE(SUM('Resumo Mensal'[Interacoes]), 'Resumo Mensal'[MesRef] = ultimo)
+			    VAR anterior = CALCULATE(SUM('Resumo Mensal'[Interacoes]), 'Resumo Mensal'[MesRef] = EDATE(ultimo, -1))
+			    VAR v = IF(anterior > 0, ROUND(DIVIDE(atual - anterior, anterior) * 100, 1), 0)
+			    VAR tendencia = IF(v >= 0, "alta", "queda")
+			    VAR mag = ABS(v)
+			    RETURN
+			        IF(
+			            ISBLANK(anterior), BLANK(),
+			            IF(
+			                mag >= 30,
+			                "Interações em " & tendencia & " " & IF(mag >= 50, "expressiva", "relevante") & " de " &
+			                    FORMAT(mag, "0.0") & "% no último mês vs anterior. " &
+			                    IF(
+			                        v < 0,
+			                        "Uma queda dessa magnitude merece atenção — vale revisar frequência, temas e formatos publicados no período.",
+			                        "Um crescimento dessa magnitude indica forte alinhamento do conteúdo com o público no período."
+			                    ),
+			                "Interações em " & tendencia & " de " & FORMAT(mag, "0.0") & "% no último mês vs anterior — variação " &
+			                    IF(mag < 15, "dentro do esperado para oscilações normais de engajamento.", "moderada, vale monitorar nos próximos meses.")
+			            )
+			        )
+			```
+		lineageTag: dcfcc06a-4231-4764-b3cb-7ad76a405230
+
+	measure 'Comentário 8' = ```
+			
+			    VAR ultimo = MAX('Resumo Mensal'[MesRef])
+			    VAR atual = CALCULATE(SUM('Resumo Mensal'[LinkClicks]), 'Resumo Mensal'[MesRef] = ultimo)
+			    VAR anterior = CALCULATE(SUM('Resumo Mensal'[LinkClicks]), 'Resumo Mensal'[MesRef] = EDATE(ultimo, -1))
+			    VAR v = IF(anterior > 0, ROUND(DIVIDE(atual - anterior, anterior) * 100, 1), 0)
+			    VAR campanhasMes = FILTER('Resumo Campanha', 'Resumo Campanha'[MesRef] = ultimo)
+			    VAR topoCampanha = MAXX(campanhasMes, 'Resumo Campanha'[LinkClicks])
+			    VAR nomeCampanha =
+			        MINX(FILTER(campanhasMes, 'Resumo Campanha'[LinkClicks] = topoCampanha), 'Resumo Campanha'[Campanha])
+			    RETURN
+			        IF(
+			            ISBLANK(anterior), BLANK(),
+			            IF(
+			                v > 100 && NOT ISBLANK(nomeCampanha),
+			                "Link Clicks em alta expressiva de +" & FORMAT(v, "0.0") & "% no último mês vs anterior. Atenção: " &
+			                    ROUND(DIVIDE(topoCampanha, atual) * 100, 0) & "% dos cliques foram gerados pela campanha """ &
+			                    LEFT(nomeCampanha, 55) & """ — a alta não reflete uma tendência geral, mas o desempenho pontual desta campanha específica.",
+			                "Link Clicks em " & IF(v >= 0, "alta", "queda") & " de " & FORMAT(ABS(v), "0.0") & "% no último mês vs anterior."
+			            )
+			        )
+			```
+		lineageTag: 039f5a80-a97a-4977-a8b8-1cf23bbcd5e4
+
+	measure 'Comentário Auto' = ```
+			
+			    SWITCH(
+			        SELECTEDVALUE(Comentarios[N]),
+			        1, [Comentário 1],
+			        2, [Comentário 2],
+			        3, [Comentário 3],
+			        4, [Comentário CTR],
+			        5, [Comentário 5],
+			        6, [Comentário 6],
+			        7, [Comentário 7],
+			        8, [Comentário 8]
+			    )
+			```
+		lineageTag: 91d134d7-e1d4-43b0-b3e3-318f4bfe0338
+
+	column 'Coluna 1'
+		dataType: string
+		isHidden
+		lineageTag: fd3e8719-6ef0-4da6-ac2f-323157634339
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}})
+				in
+				    #"Tipo Alterado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

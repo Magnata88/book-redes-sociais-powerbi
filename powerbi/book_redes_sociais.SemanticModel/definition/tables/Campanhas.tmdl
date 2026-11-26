@@ -1,0 +1,34 @@
+table Campanhas
+	lineageTag: 806ef432-3a2a-4544-94dc-6e23c9f73d09
+
+	column Campanha
+		dataType: string
+		lineageTag: aa2a7157-aca9-48c5-9ab0-5c32233915fc
+		summarizeBy: none
+		sourceColumn: Campanha
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: a0a6a1b1-d9f0-446a-8994-582a4a058590
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Campanhas = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents(CaminhoTipos), true, true),
+				    Aba = Fonte{[Item = "Campanhas", Kind = "Sheet"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Aba, {{"Campanha", type text}, {"Tipo", type text}}),
+				    SemRepetidos = Table.Distinct(Tipos, {"Campanha"})
+				in
+				    SemRepetidos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

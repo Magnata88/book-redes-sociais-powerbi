@@ -1,0 +1,35 @@
+table 'Resumo Canal'
+	isHidden
+	lineageTag: 5d9575d5-ef0b-475d-8f52-b1f3b814a5da
+
+	column Canal
+		isHidden
+		lineageTag: 9571c172-1c34-488c-a138-b717e6572570
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Posts[Canal]
+
+		annotation SummarizationSetBy = Automatic
+
+	column LinkClicks
+		isHidden
+		lineageTag: acf066bb-e4ee-438d-b76f-56f635155332
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [LinkClicks]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Resumo Canal' = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    SUMMARIZE(Posts, Posts[Canal]),
+				    "LinkClicks", CALCULATE(SUM(Posts[LinkClicks]))
+				)
+
+	annotation PBI_Id = 764a39a29e534801877753919efbd510
+

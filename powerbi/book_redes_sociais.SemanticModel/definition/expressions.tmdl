@@ -1,0 +1,14 @@
+expression CaminhoArquivo = "C:\Projetos\book-redes-sociais-powerbi\data\dados_ficticios_posts.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 752653b5-ab3b-4fcd-bc6e-ae8157b19440
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
+expression CaminhoTipos = "C:\Projetos\book-redes-sociais-powerbi\data\dados_ficticios_campanhas.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d19d5eca-9e80-454d-a288-638496aecded
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+

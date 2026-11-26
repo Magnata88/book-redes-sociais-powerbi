@@ -1,0 +1,21 @@
+# Power BI: arquivos locais e cache de dados
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+
+# Backups
+powerbi_backup/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Seguranca: qualquer arquivo em data/ fica de fora, menos os dois fictícios
+data/*
+!data/dados_ficticios_posts.xlsx
+!data/dados_ficticios_campanhas.xlsx

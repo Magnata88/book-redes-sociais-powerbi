@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "1e541d0829372e7ac1da",
+  "displayName": "Performance dos Conteúdos",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "5be75933b1ecc6af9212",
+      "target": "f258b5af254624aab783",
+      "type": "NoFilter"
+    },
+    {
+      "source": "5be75933b1ecc6af9212",
+      "target": "33a91355423997b4196a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f258b5af254624aab783",
+      "target": "5be75933b1ecc6af9212",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f258b5af254624aab783",
+      "target": "33a91355423997b4196a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "33a91355423997b4196a",
+      "target": "5be75933b1ecc6af9212",
+      "type": "NoFilter"
+    },
+    {
+      "source": "33a91355423997b4196a",
+      "target": "f258b5af254624aab783",
+      "type": "NoFilter"
+    }
+  ]
+}
