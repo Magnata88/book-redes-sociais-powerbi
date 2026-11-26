@@ -76,4 +76,5 @@ python scripts/validar_comentarios.py data/dados_ficticios_posts.xlsx
 
 ## Autor
 
-Seu nome — [LinkedIn](https://www.linkedin.com/in/seu-perfil)
+Ewerton Custodio — [LinkedIn]
+(https://www.linkedin.com/in/ewertoncustodio-/)
